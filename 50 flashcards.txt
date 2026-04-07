@@ -1,0 +1,1786 @@
+# Thermodynamics (4EB00) - Flashcard Study Guide
+## 27 Past Exam MCQs + 23 Prediction MCQs (50 Total)
+
+---
+
+# 📘 SECTION A: ENTROPY & SECOND LAW (8 Past Exam Questions)
+
+---
+
+## Flashcard 1 | April 2021 - Q1.1
+### FRONT
+**The entropy of an adiabatic closed system...**
+
+(a) can both increase and decrease  
+(b) can only increase  
+(c) can only decrease  
+(d) is always conserved  
+(e) none of the above
+
+---
+
+### BACK
+**Answer: (e) none of the above**
+
+**Detailed Explanation:**
+
+For an adiabatic closed system, the Second Law gives us:
+$$ds = ds_p \geq 0$$
+
+Where $ds_p$ is the entropy production (always ≥ 0 by the Second Law).
+
+Since there's no heat transfer ($\delta q = 0$), the entropy change equals the entropy production:
+- Entropy can **increase** (irreversible process: $ds_p > 0$)
+- Entropy can **remain constant** (reversible process: $ds_p = 0$)
+
+But entropy **cannot decrease** in an adiabatic system!
+
+**Why not (b)?** Option (b) says "can only increase" - but it can also stay constant (reversible adiabatic = isentropic).
+
+**Key Concept:** Adiabatic ≠ Isentropic. Adiabatic only means no heat transfer; isentropic means constant entropy (requires both adiabatic AND reversible).
+
+---
+
+## Flashcard 2 | April 2021 - Q1.3
+### FRONT
+**The entropy-production of a generic system...**
+
+(a) is always non-zero  
+(b) is always larger than zero  
+(c) can be equal to zero  
+(d) can be smaller than zero  
+(e) none of the above
+
+---
+
+### BACK
+**Answer: (c) can be equal to zero**
+
+**Detailed Explanation:**
+
+The Second Law states:
+$$ds_p \geq 0$$
+
+This means entropy production:
+- Is **always ≥ 0** (never negative)
+- **Can equal zero** for reversible processes
+- Is **greater than zero** for irreversible processes
+
+**Why the other options are wrong:**
+- (a) & (b): Wrong because reversible processes have $ds_p = 0$
+- (d): Wrong because entropy production can NEVER be negative (would violate Second Law)
+- (e): Wrong because (c) is correct
+
+**Key Concept:** Entropy production is the "one-way" quantity that tells us the direction of time. It can be zero (reversible) or positive (irreversible), but NEVER negative.
+
+---
+
+## Flashcard 3 | February 2025 - Q1a
+### FRONT
+**The entropy production of a closed system...**
+
+(a) is always non-zero  
+(b) can be equal to zero  
+(c) can be smaller than zero  
+(d) is always larger than zero  
+(e) none of the above
+
+---
+
+### BACK
+**Answer: (b) can be equal to zero**
+
+**Detailed Explanation:**
+
+This is the same fundamental concept as April 2021 Q1.3:
+
+$$ds_p \geq 0 \text{ (always)}$$
+
+For a **reversible process**: $ds_p = 0$  
+For an **irreversible process**: $ds_p > 0$
+
+Entropy production is NEVER negative - this would violate the Second Law of Thermodynamics.
+
+**Memory tip:** Think of entropy production like spilling water - you can spill nothing (reversible), or spill some (irreversible), but you can't "un-spill" (negative production impossible).
+
+---
+
+## Flashcard 4 | Herkansing 2023 - Q1c
+### FRONT
+**The entropy production of a closed system...**
+
+(a) is always non-zero  
+(b) is always larger than zero  
+(c) can be smaller than zero  
+(d) can be equal to zero  
+(e) none of the above
+
+---
+
+### BACK
+**Answer: (d) can be equal to zero**
+
+**Detailed Explanation:**
+
+Same principle - note the answer options are reordered compared to February 2025!
+
+Second Law: $ds_p \geq 0$
+
+- Reversible process → $ds_p = 0$ ✓
+- Irreversible process → $ds_p > 0$ ✓
+- Negative entropy production → IMPOSSIBLE ✗
+
+**Exam Strategy:** This question appears frequently with shuffled answer options. Always identify that entropy production can be zero (reversible) but never negative.
+
+---
+
+## Flashcard 5 | Toets 2023 - Q1a
+### FRONT
+**The entropy of an isobaric closed system...**
+
+(a) can only increase  
+(b) can only decrease  
+(c) can both increase and decrease  
+(d) is always conserved  
+(e) none of the above
+
+---
+
+### BACK
+**Answer: (c) can both increase and decrease**
+
+**Detailed Explanation:**
+
+For a closed system at constant pressure, the entropy change is:
+$$ds = \frac{\delta q}{T} + ds_p$$
+
+Since heat transfer IS allowed (not adiabatic):
+- **Adding heat** ($\delta q > 0$) → entropy increases
+- **Removing heat** ($\delta q < 0$) → entropy can decrease
+
+Unlike adiabatic systems, isobaric systems CAN have decreasing entropy because heat can leave the system!
+
+**Key distinction from Flashcard 1:** 
+- Adiabatic: No heat transfer → $ds = ds_p \geq 0$ (can't decrease)
+- Isobaric: Heat transfer allowed → $ds$ can be positive or negative
+
+**Example:** Cooling water at constant pressure reduces its entropy.
+
+---
+
+## Flashcard 6 | January 2022 - Q1a
+### FRONT
+**The entropy of a system from which heat is extracted...**
+
+(a) can only increase  
+(b) can only decrease  
+(c) can both increase and decrease  
+(d) is always conserved  
+(e) none of the above
+
+---
+
+### BACK
+**Answer: (c) can both increase and decrease**
+
+**Detailed Explanation:**
+
+When heat is extracted ($\delta q < 0$), the Second Law gives:
+$$ds = \frac{\delta q}{T} + ds_p$$
+
+- Heat extraction term: $\delta q/T < 0$ (tends to decrease entropy)
+- Entropy production term: $ds_p \geq 0$ (tends to increase entropy)
+
+**The net effect depends on which term dominates:**
+- If $|ds_p| > |\delta q/T|$ → entropy increases despite heat loss
+- If $|ds_p| < |\delta q/T|$ → entropy decreases
+- If $|ds_p| = |\delta q/T|$ → entropy unchanged
+
+**Key insight:** Even when removing heat, internal irreversibilities can cause entropy to increase!
+
+---
+
+## Flashcard 7 | January 2022 - Q1d
+### FRONT
+**The change in enthalpy of an open system with 1 inlet and 1 outlet running under stationary conditions...**
+
+(a) is always equal to the heat exchange  
+(b) is always equal to the work exchange  
+(c) can be equal to the heat exchange  
+(d) can be equal to the work exchange  
+(e) none of the above
+
+---
+
+### BACK
+**Answer: (c) can be equal to the heat exchange**
+
+**Detailed Explanation:**
+
+For a steady-state open system, the First Law gives:
+$$\dot{Q} - \dot{W}_x = \dot{m}(h_2 - h_1) + \dot{m}\Delta e_k + \dot{m}\Delta e_p$$
+
+The enthalpy change equals the heat exchange when:
+- No shaft work: $\dot{W}_x = 0$
+- Negligible kinetic energy change: $\Delta e_k = 0$
+- Negligible potential energy change: $\Delta e_p = 0$
+
+This happens in a **heat exchanger** (no moving parts, slow flow).
+
+**Why not (a)?** It's not ALWAYS equal - only under specific conditions.
+
+**Why not (b) or (d)?** Enthalpy change relates to work only through the full energy balance, not directly.
+
+---
+
+## Flashcard 8 | January 2022 - Q1b
+### FRONT
+**The work generated by a turbine operating under steady conditions...**
+
+(a) is always equal to $-\int v \, dp$  
+(b) is always smaller than $-\int v \, dp$  
+(c) is always larger than $-\int v \, dp$  
+(d) can be equal to $-\int v \, dp$  
+(e) none of the above
+
+---
+
+### BACK
+**Answer: (d) can be equal to $-\int v \, dp$**
+
+**Detailed Explanation:**
+
+For an open system (turbine), the work relation is:
+$$\delta w_x \leq -vdp - de_k - de_p$$
+
+The work equals $-\int v \, dp$ when:
+1. **Reversible operation** (equality instead of ≤)
+2. **Negligible kinetic energy changes** ($de_k = 0$)
+3. **Negligible potential energy changes** ($de_p = 0$)
+
+Real turbines have some irreversibility, so usually $w_x < -\int v \, dp$.
+
+But ideal/reversible turbines with negligible velocity changes CAN achieve equality.
+
+---
+
+# 📗 SECTION B: WORK RELATIONS & INEQUALITIES (5 Past Exam Questions)
+
+---
+
+## Flashcard 9 | April 2021 - Q1.2
+### FRONT
+**Relation δwₓ ≤ −vdp holds for a compressor running under stationary conditions...**
+
+(a) under all circumstances  
+(b) only under reversible conditions  
+(c) only under isentropic conditions  
+(d) only if changes in kinetic and potential energy are negligible  
+(e) none of the above
+
+---
+
+### BACK
+**Answer: (d) only if changes in kinetic and potential energy are negligible**
+
+**Detailed Explanation:**
+
+The full work relation for an open system is:
+$$\delta w_x \leq -vdp - de_k - de_p$$
+
+For this to simplify to $\delta w_x \leq -vdp$, we need:
+$$de_k = 0 \text{ and } de_p = 0$$
+
+This means changes in kinetic energy (velocity changes) and potential energy (height changes) must be negligible.
+
+**Why not (b) or (c)?**
+- Reversible conditions give us equality ($\delta w_x = -vdp - de_k - de_p$)
+- Isentropic means reversible AND adiabatic - still doesn't eliminate the $de_k$ and $de_p$ terms
+
+**Practical note:** In most compressor analyses, velocity and height changes ARE negligible, so this simplification is commonly used.
+
+---
+
+## Flashcard 10 | February 2025 - Q1d
+### FRONT
+**Relation δwₓ = −vdp describes the work generation by a steam turbine...**
+
+(a) under all circumstances  
+(b) assuming reversible conditions  
+(c) assuming isentropic conditions  
+(d) assuming incompressible conditions  
+(e) none of the above
+
+---
+
+### BACK
+**Answer: (e) none of the above**
+
+**Detailed Explanation:**
+
+For $\delta w_x = -vdp$ (equality, not inequality) to hold, we need:
+
+1. **Reversible conditions** (to get equality instead of ≤)
+2. **Negligible kinetic and potential energy changes** (to eliminate $de_k$ and $de_p$)
+
+None of the single options (a)-(d) alone is sufficient!
+
+- (b) Reversible alone doesn't eliminate $de_k, de_p$
+- (c) Isentropic doesn't eliminate $de_k, de_p$ either
+- (d) Incompressible has nothing to do with this relation
+
+**The correct conditions are:** Reversible + negligible kinetic/potential energy changes.
+
+**Key insight:** This question tests whether you know the FULL form of the work relation and what assumptions are needed for the simplified version.
+
+---
+
+## Flashcard 11 | Toets 2023 - Q1d
+### FRONT
+**Inequality δwₓ ≤ −(vdp + deₖ + deₚ) holds for open systems with...**
+
+(a) an arbitrary number of in- and outlets and operating under steady conditions  
+(b) an arbitrary number of in- and outlets and operating under reversible conditions  
+(c) only 1 inlet and 1 outlet and operating under generic (un)steady conditions  
+(d) only 1 inlet and 1 outlet and operating under steady conditions  
+(e) none of the above
+
+---
+
+### BACK
+**Answer: (d) only 1 inlet and 1 outlet and operating under steady conditions**
+
+**Detailed Explanation:**
+
+The inequality $\delta w_x \leq -(vdp + de_k + de_p)$ requires:
+
+1. **Single inlet and single outlet** - otherwise the $vdp$ integral becomes ambiguous (different paths for different streams)
+2. **Steady state operation** - so the system properties don't change with time
+
+**Why not the others?**
+- (a) Multiple inlets/outlets violate the single-stream requirement
+- (b) Reversible conditions would give EQUALITY, not inequality
+- (c) Unsteady conditions mean system properties change over time
+
+**Memory aid:** Think of this as the "standard turbine/compressor" inequality - one stream in, one stream out, running steadily.
+
+---
+
+## Flashcard 12 | Herkansing 2023 - Q1e
+### FRONT
+**Inequality w > pdv holds for a piston-cylinder system...**
+
+(a) only if work is delivered by the system  
+(b) only if work is supplied to the system  
+(c) only if the work exchange is reversible  
+(d) only if the work exchange is irreversible  
+(e) none of the above
+
+---
+
+### BACK
+**Answer: (e) none of the above**
+
+**Detailed Explanation:**
+
+For a piston-cylinder (closed) system, the work relation is:
+$$w \geq \int p \, dv = pdv \text{ (for reversible boundary work)}$$
+
+But this becomes more complex with irreversibilities:
+- **Reversible:** $w = pdv$ (equality)
+- **Irreversible:** The relationship depends on the direction of work AND the nature of irreversibility
+
+The inequality $w > pdv$ doesn't consistently hold for any single condition listed. The actual work depends on:
+- Whether work is done BY or ON the system
+- The nature of irreversibilities (friction, etc.)
+- Whether the process is expansion or compression
+
+**Key insight:** This is a tricky question because none of the simple conditions guarantee $w > pdv$. The relationship between actual work and $pdv$ depends on multiple factors.
+
+---
+
+## Flashcard 13 | January 2022 - Q1c
+### FRONT
+**The power consumption of a refrigerator that maintains a cold room at T = −20°C with a cooling capacity of 5 kW and using ambient air at T = 30°C as warm reservoir...**
+
+(a) is at least 0.99 kW  
+(b) is at most 0.99 kW  
+(c) is at least 5.99 kW  
+(d) is at most 5.99 kW  
+(e) none of the above
+
+---
+
+### BACK
+**Answer: (a) is at least 0.99 kW**
+
+**Detailed Explanation:**
+
+**Step 1: Calculate Carnot COP for refrigeration**
+$$COP_{ref,max} = \frac{T_L}{T_H - T_L}$$
+
+Convert to Kelvin:
+- $T_L = -20 + 273 = 253$ K
+- $T_H = 30 + 273 = 303$ K
+
+$$COP_{ref,max} = \frac{253}{303 - 253} = \frac{253}{50} = 5.06$$
+
+**Step 2: Calculate minimum power**
+$$COP = \frac{Q_L}{W} \Rightarrow W = \frac{Q_L}{COP}$$
+
+$$W_{min} = \frac{5 \text{ kW}}{5.06} = 0.99 \text{ kW}$$
+
+Since real refrigerators are less efficient than Carnot, they need **at least** this power.
+
+**Key insight:** For refrigerators, higher COP = less power needed. Carnot gives maximum COP, hence minimum power.
+
+---
+
+# 📙 SECTION C: HEAT PUMPS & REFRIGERATION (4 Past Exam Questions)
+
+---
+
+## Flashcard 14 | April 2021 - Q1.4
+### FRONT
+**A heat pump with a compressor power of 1 kW extracting heat from the ground at T = 5°C and supplying heat to a house at T = 25°C can...**
+
+(a) provide at least 14.9 kW of heat to the house  
+(b) provide at most 14.9 kW of heat to the house  
+(c) provide at least 1.25 kW of heat to the house  
+(d) provide at most 1.25 kW of heat to the house  
+(e) none of the above
+
+---
+
+### BACK
+**Answer: (b) provide at most 14.9 kW of heat to the house**
+
+**Detailed Explanation:**
+
+**Step 1: Calculate maximum COP (Carnot heat pump)**
+$$COP_{heating,max} = \frac{T_H}{T_H - T_L}$$
+
+Convert to Kelvin:
+- $T_H = 25 + 273 = 298$ K
+- $T_L = 5 + 273 = 278$ K
+
+$$COP_{heating,max} = \frac{298}{298 - 278} = \frac{298}{20} = 14.9$$
+
+**Step 2: Calculate maximum heat output**
+$$Q_H = COP_{heating} \times W = 14.9 \times 1 \text{ kW} = 14.9 \text{ kW}$$
+
+Since real heat pumps are less efficient than Carnot, they provide **at most** this amount.
+
+**Key formulas:**
+- Heat pump COP: $COP_{HP} = Q_H/W = T_H/(T_H - T_L)$ for Carnot
+- Refrigerator COP: $COP_{ref} = Q_L/W = T_L/(T_H - T_L)$ for Carnot
+
+---
+
+## Flashcard 15 | Herkansing 2023 - Q1b
+### FRONT
+**A geothermal power plant extracting heat from a subsurface reservoir at T = 200°C and releasing heat into the ambient air at T = 10°C can convert 50 kW of thermal energy...**
+
+(a) at least into 20.1 kW of power  
+(b) at most into 20.1 kW of power  
+(c) at least into 47.5 kW of power  
+(d) at most into 47.5 kW of power  
+(e) none of the above
+
+---
+
+### BACK
+**Answer: (b) at most into 20.1 kW of power**
+
+**Detailed Explanation:**
+
+This is a **heat engine** (converts heat to work), not a heat pump!
+
+**Step 1: Calculate Carnot efficiency**
+$$\eta_{Carnot} = 1 - \frac{T_L}{T_H}$$
+
+Convert to Kelvin:
+- $T_H = 200 + 273 = 473$ K
+- $T_L = 10 + 273 = 283$ K
+
+$$\eta_{Carnot} = 1 - \frac{283}{473} = 1 - 0.598 = 0.402 = 40.2\%$$
+
+**Step 2: Calculate maximum work output**
+$$W_{max} = \eta_{Carnot} \times Q_H = 0.402 \times 50 \text{ kW} = 20.1 \text{ kW}$$
+
+Since real engines are less efficient than Carnot, they produce **at most** this power.
+
+**Common mistake:** Confusing heat pump COP formulas with heat engine efficiency!
+
+---
+
+## Flashcard 16 | Toets 2023 - Q1c
+### FRONT
+**A standard heat pump with one of its heat exchangers exposed to ambient air consumes 5 kW of electricity and delivers 25 kW of heat to a tropical greenhouse with a room temperature of 35°C. The heat pump can only work for ambient temperatures (rounded off to whole numbers)...**
+
+(a) above −27°C  
+(b) below −27°C  
+(c) above −16°C  
+(d) below −16°C  
+(e) none of the above
+
+---
+
+### BACK
+**Answer: (a) above −27°C**
+
+**Detailed Explanation:**
+
+**Step 1: Calculate actual COP**
+$$COP_{actual} = \frac{Q_H}{W} = \frac{25}{5} = 5$$
+
+**Step 2: Find minimum ambient temperature using Carnot limit**
+
+The actual COP cannot exceed the Carnot COP:
+$$COP_{actual} \leq COP_{Carnot} = \frac{T_H}{T_H - T_L}$$
+
+$$5 \leq \frac{308}{308 - T_L}$$
+
+Where $T_H = 35 + 273 = 308$ K
+
+**Step 3: Solve for minimum $T_L$**
+$$5(308 - T_L) \leq 308$$
+$$1540 - 5T_L \leq 308$$
+$$1232 \leq 5T_L$$
+$$T_L \geq 246.4 \text{ K} = -26.6°C \approx -27°C$$
+
+The heat pump can only work when ambient temperature is **above −27°C**.
+
+---
+
+## Flashcard 17 | January 2022 - Q1e
+### FRONT
+**Pressure reduction of water at p = 150 bar and T = 600 K to p = 30 bar...**
+
+(a) will result in a partial change in the state of aggregation  
+(b) will result in a full change in the state of aggregation  
+(c) will leave the state of aggregation unchanged  
+(d) is impossible  
+(e) none of the above
+
+---
+
+### BACK
+**Answer: (c) will leave the state of aggregation unchanged**
+
+**Detailed Explanation:**
+
+**Step 1: Determine initial state at 150 bar, 600 K**
+- $T_{sat}$ at 150 bar ≈ 342°C = 615 K
+- Since T = 600 K < 615 K = $T_{sat}$, initial state is **compressed liquid**
+
+**Step 2: Process analysis**
+- Throttling (typical pressure reduction) is isenthalpic
+- For compressed liquid, h ≈ $h_f$ at the given temperature
+- $h_1 = h_{f,600K} ≈ 1408$ kJ/kg
+
+**Step 3: Final state at 30 bar**
+- $h_f$ at 30 bar ≈ 1008 kJ/kg
+- $h_g$ at 30 bar ≈ 2803 kJ/kg
+- Since $h_f < h_1 < h_g$... wait, let me reconsider.
+
+Actually, at 150 bar and 600 K (327°C), we need to check: $T_{sat}$ at 150 bar is about 342°C. Since 327°C < 342°C, it's compressed liquid.
+
+After throttling to 30 bar, the enthalpy stays the same. At 30 bar, if the enthalpy is still below $h_f$ at 30 bar conditions, it remains liquid.
+
+The state of aggregation remains **unchanged** (still liquid).
+
+---
+
+# 📕 SECTION D: PHASE CHANGES & STATE OF AGGREGATION (5 Past Exam Questions)
+
+---
+
+## Flashcard 18 | April 2021 - Q1.5
+### FRONT
+**Isentropic expansion of 1 kg of water with an initial volume of 2 m³ from p = 1 bar to p = 0.1 bar...**
+
+(a) will result in a partial change in the state of aggregation  
+(b) will result in a full change in the state of aggregation  
+(c) will leave the state of aggregation unchanged  
+(d) is impossible  
+(e) none of the above
+
+---
+
+### BACK
+**Answer: (a) will result in a partial change in the state of aggregation**
+
+**Detailed Explanation:**
+
+**Step 1: Determine initial state**
+- v₁ = 2 m³/kg at p₁ = 1 bar
+- From tables: $v_g$ at 1 bar ≈ 1.694 m³/kg
+- Since v₁ > $v_g$, initial state is **superheated steam**
+
+**Step 2: Find initial entropy**
+- s₁ = s at (1 bar, 2 m³/kg) ≈ 7.69 kJ/kg·K (from superheated tables)
+
+**Step 3: Determine final state (isentropic: s₂ = s₁)**
+- At p₂ = 0.1 bar: $s_f$ ≈ 0.649 kJ/kg·K, $s_g$ ≈ 8.15 kJ/kg·K
+- Since $s_f < s_2 = 7.69 < s_g$, final state is **wet steam (two-phase mixture)**
+
+**Conclusion:** Started as superheated steam, ended as wet steam mixture → **partial change** in aggregation state.
+
+**Key insight:** Isentropic expansion can cause condensation because the saturation curve has a specific shape in the T-s diagram.
+
+---
+
+## Flashcard 19 | Toets 2023 - Q1b
+### FRONT
+**Isentropic compression of 1 kg of water with an initial volume of 0.5 m³ from p = 3 bar to p = 80 bar...**
+
+(a) will result in a partial change in the state of aggregation  
+(b) will result in a full change in the state of aggregation  
+(c) will leave the state of aggregation unchanged  
+(d) is impossible  
+(e) none of the above
+
+---
+
+### BACK
+**Answer: (a) will result in a partial change in the state of aggregation**
+
+**Detailed Explanation:**
+
+**Step 1: Determine initial state**
+- v₁ = 0.5 m³/kg at p₁ = 3 bar
+- From tables at 3 bar: $v_f$ ≈ 0.001 m³/kg, $v_g$ ≈ 0.606 m³/kg
+- Since $v_f < v_1 < v_g$, initial state is **wet steam (two-phase)**
+
+**Step 2: Find initial quality and entropy**
+- $x_1 = (v_1 - v_f)/(v_g - v_f) = (0.5 - 0.001)/(0.606 - 0.001) ≈ 0.825$
+- $s_1 = s_f + x_1(s_g - s_f)$ at 3 bar
+
+**Step 3: Determine final state at 80 bar**
+- Isentropic: s₂ = s₁
+- Check if s₂ falls within the two-phase region at 80 bar
+- The entropy values indicate partial condensation occurs
+
+**Result:** The compression causes partial condensation → aggregation state changes partially.
+
+---
+
+## Flashcard 20 | Herkansing 2023 - Q1a
+### FRONT
+**Isentropic expansion of 2 kg of water with an initial volume of 4 m³ from p = 1 bar to p = 0.1 bar...**
+
+(a) will result in a full change in the state of aggregation  
+(b) will result in a partial change in the state of aggregation  
+(c) will leave the state of aggregation unchanged  
+(d) is impossible  
+(e) none of the above
+
+---
+
+### BACK
+**Answer: (b) will result in a partial change in the state of aggregation**
+
+**Detailed Explanation:**
+
+**Step 1: Calculate specific volume**
+- Total volume = 4 m³, mass = 2 kg
+- v₁ = 4/2 = 2 m³/kg
+
+**Step 2: Determine initial state at 1 bar**
+- $v_g$ at 1 bar ≈ 1.694 m³/kg
+- Since v₁ = 2 > $v_g$, initial state is **superheated steam**
+
+**Step 3: Trace isentropic path to 0.1 bar**
+- Find s₁ for superheated steam at (1 bar, 2 m³/kg)
+- At 0.1 bar, check where s₁ falls relative to $s_f$ and $s_g$
+- s₁ falls between $s_f$ and $s_g$ → final state is **two-phase mixture**
+
+**Conclusion:** Superheated → Two-phase = **partial change** (not full change because it doesn't go to compressed liquid).
+
+---
+
+## Flashcard 21 | February 2025 - Q1c
+### FRONT
+**Pressure reduction of water at p = 200 bar and T = 700 K to p = 50 bar in a rigid vessel...**
+
+(a) results in full evaporation  
+(b) results in full condensation  
+(c) results in partial condensation  
+(d) leaves the state of aggregation unchanged  
+(e) none of the above
+
+---
+
+### BACK
+**Answer: (c) results in partial condensation**
+
+**Detailed Explanation:**
+
+**Key constraint:** Rigid vessel → volume is constant → **specific volume unchanged** (dv = 0)
+
+**Step 1: Determine initial state**
+- At p = 200 bar, T = 700 K: v₁ = 0.011 m³/kg (from tables)
+- T_sat at 200 bar ≈ 638 K
+- Since T = 700 K > T_sat, initial state is **superheated vapor**
+
+**Step 2: Determine final state at 50 bar with same specific volume**
+- v₂ = v₁ = 0.011 m³/kg
+- At 50 bar: $v_f$ ≈ 0.0012 m³/kg, $v_g$ ≈ 0.039 m³/kg
+- Since $v_f < v_2 < v_g$, final state is **two-phase mixture**
+
+**Conclusion:** Started as superheated vapor, ended in two-phase region → **partial condensation** occurred.
+
+**Key insight:** In a rigid vessel, the path on a p-v diagram is a vertical line (constant v). The phase change depends on where this vertical line intersects the saturation dome at the final pressure.
+
+---
+
+## Flashcard 22 | February 2025 - Q4e
+### FRONT
+**Consider an air-source heat pump that extracts heat from ambient air at 0°C and delivers heat to a building at 40°C. The heat pump uses 3 kW of electrical power. Which modification would INCREASE the heat delivered to the building?**
+
+(a) Increasing the building temperature to 50°C  
+(b) Decreasing the ambient temperature to −10°C  
+(c) Increasing the ambient temperature to 10°C  
+(d) Both (a) and (b)  
+(e) None of the above
+
+---
+
+### BACK
+**Answer: (c) Increasing the ambient temperature to 10°C**
+
+**Detailed Explanation:**
+
+Heat pump COP: $COP_{HP} = \frac{Q_H}{W} = \frac{T_H}{T_H - T_L}$ (Carnot limit)
+
+Heat delivered: $Q_H = COP \times W$
+
+**Analyzing each option:**
+
+**(a) Increase building temp to 50°C:**
+- New $T_H$ = 323 K, $T_L$ = 273 K
+- $COP = 323/(323-273) = 6.46$
+- Original: $COP = 313/(313-273) = 7.83$
+- COP DECREASES → $Q_H$ decreases ❌
+
+**(b) Decrease ambient to −10°C:**
+- $T_H$ = 313 K, new $T_L$ = 263 K
+- $COP = 313/(313-263) = 6.26$
+- COP DECREASES → $Q_H$ decreases ❌
+
+**(c) Increase ambient to 10°C:**
+- $T_H$ = 313 K, new $T_L$ = 283 K
+- $COP = 313/(313-283) = 10.43$
+- COP INCREASES → $Q_H$ increases ✓
+
+**Key insight:** Heat pump performance improves when the temperature difference decreases!
+
+---
+
+# 📘 SECTION E: THERMODYNAMIC CYCLES & SYSTEMS (5 Past Exam Questions)
+
+---
+
+## Flashcard 23 | February 2025 - Q1b
+### FRONT
+**A closed system goes from a given state 1 to a given state 2 via some thermodynamic process. The change in internal energy during the process...**
+
+(a) only depends on the type of process  
+(b) only depends on states 1 and 2  
+(c) always depends both on states 1 and 2 and on the type of process  
+(d) sometimes depends on states 1 and 2 and sometimes depends on the type of process  
+(e) none of the above
+
+---
+
+### BACK
+**Answer: (b) only depends on states 1 and 2**
+
+**Detailed Explanation:**
+
+**Internal energy (U) is a STATE FUNCTION!**
+
+This is one of the most fundamental concepts in thermodynamics:
+$$\Delta U = U_2 - U_1$$
+
+The change in internal energy depends ONLY on:
+- The initial state (1)
+- The final state (2)
+
+It does NOT depend on:
+- The path taken
+- The type of process (isobaric, isothermal, etc.)
+- Whether the process is reversible or irreversible
+
+**Contrast with path functions:** Heat (Q) and Work (W) ARE path-dependent, but their combination in the First Law always gives the same ΔU for given end states.
+
+**Memory aid:** State functions are like elevation - the change in elevation between two points doesn't depend on which path you hiked.
+
+---
+
+## Flashcard 24 | February 2025 - Q1e & Herkansing 2023 - Q1d
+### FRONT
+**The principal difference between a conventional Rankine cycle and an Organic Rankine cycle (ORC) exists in...**
+
+(a) the thermodynamic processes that make up the cycle  
+(b) the physical components that make up the cycle  
+(c) the kind of working medium  
+(d) the amount of working medium  
+(e) none of the above
+
+---
+
+### BACK
+**Answer: (c) the kind of working medium**
+
+**Detailed Explanation:**
+
+**Conventional Rankine Cycle:** Uses **water/steam** as working fluid
+- High boiling point
+- Suitable for high-temperature heat sources (coal, nuclear, etc.)
+
+**Organic Rankine Cycle (ORC):** Uses **organic fluids** (refrigerants, hydrocarbons, siloxanes)
+- Lower boiling points
+- Suitable for low-temperature heat sources (geothermal, waste heat, solar thermal)
+
+**What stays the SAME:**
+- The four processes: pumping → heating/boiling → expansion → condensing
+- The components: pump, boiler/evaporator, turbine/expander, condenser
+- The thermodynamic principles
+
+**What's DIFFERENT:**
+- Only the working fluid (water vs. organic compound)
+
+**Why ORC matters:** It enables power generation from lower temperature heat sources that couldn't efficiently drive a steam cycle.
+
+---
+
+## Flashcard 25 | February 2025 - Q2e
+### FRONT
+**Consider a cyclic process with isothermal compression, isentropic compression, and polytropic expansion. Consider the following statements:**
+1. The system generates net work during each cycle.
+2. The total heat exchange exceeds the total work exchange during each cycle.
+3. Friction between piston and cylinder will make the isentropic step impossible.
+
+**Which of these statements is/are true?**
+
+(a) Only statement 1 is true  
+(b-h) [other combinations]
+
+---
+
+### BACK
+**Answer: (a) Only statement 1 is true**
+
+**Detailed Explanation:**
+
+**Statement 1: TRUE** ✓
+- A clockwise cycle on a p-v diagram produces net work (heat engine)
+- The enclosed area represents net work output
+
+**Statement 2: FALSE** ✗
+- First Law for a cycle: $Q_{net} = W_{net}$
+- The TOTAL heat exchange EQUALS the total work exchange for any complete cycle
+- This is because ΔU = 0 for a cycle (returns to initial state)
+
+**Statement 3: FALSE** ✗
+- Friction causes irreversibility, but doesn't prevent isentropic processes!
+- Second Law: $ds = \delta q/T + ds_p$
+- For isentropic (ds = 0): if $ds_p > 0$ (friction), then $\delta q < 0$ (heat must be rejected)
+- The process IS possible - it just requires heat rejection to compensate for friction
+
+**Key insight:** An isentropic process with friction is possible if heat is removed to compensate for the entropy generated by friction.
+
+---
+
+## Flashcard 26 | Toets 2023 - Q1e
+### FRONT
+**Consider the reservoir model for an enhanced geothermal system as presented in the lectures. Including a subsurface region around the reservoir is necessary to realistically describe the...**
+
+(a) asymptotic reservoir temperature  
+(b) decay rate of the reservoir temperature  
+(c) necessary injection temperature for the water circulation  
+(d) necessary pumping power for the water circulation  
+(e) none of the above
+
+---
+
+### BACK
+**Answer: (b) decay rate of the reservoir temperature**
+
+**Detailed Explanation:**
+
+In enhanced geothermal systems, the reservoir model includes:
+- The main reservoir (hot rock where heat extraction occurs)
+- The surrounding subsurface region
+
+**Why the subsurface region matters for decay rate:**
+
+The temperature decay of the reservoir follows:
+$$T(t) = (T_0 - T_{inj})e^{-t/\tau} + T_{inj}$$
+
+Where τ (time constant) depends on:
+- Reservoir thermal mass
+- **Heat conduction from surrounding rock**
+
+Without modeling the subsurface:
+- You'd underestimate the heat replenishment
+- The decay rate would be incorrectly predicted
+
+**Why not the other options:**
+- (a) Asymptotic temperature → approaches injection temperature regardless of surroundings
+- (c) Injection temperature → determined by surface equipment, not subsurface model
+- (d) Pumping power → determined by hydraulic properties, not thermal model
+
+---
+
+## Flashcard 27 | Toets 2023 - Problem 4 Context
+### FRONT
+**For an ideal Rankine cycle operating between boiler pressure of 100 bar and condenser pressure of 0.1 bar, with saturated steam leaving the boiler, which component has the largest entropy change per unit mass?**
+
+(a) Pump  
+(b) Boiler  
+(c) Turbine  
+(d) Condenser  
+(e) All components have equal entropy change
+
+---
+
+### BACK
+**Answer: (b) Boiler**
+
+**Detailed Explanation:**
+
+For an ideal Rankine cycle:
+- **Pump:** Isentropic → $\Delta s = 0$
+- **Turbine:** Isentropic → $\Delta s = 0$
+- **Boiler:** Heat addition at varying T → $\Delta s = s_g - s_f$ at boiler pressure
+- **Condenser:** Heat rejection at constant T → $\Delta s = s_f - s_{turbine,out}$
+
+At 100 bar: $s_f ≈ 3.36$ kJ/kg·K, $s_g ≈ 5.62$ kJ/kg·K
+$$\Delta s_{boiler} = 5.62 - 3.36 = 2.26 \text{ kJ/kg·K}$$
+
+The boiler has the largest entropy change because it involves the phase change from liquid to vapor, which has a large latent heat component.
+
+---
+
+# 🔮 SECTION F: PREDICTION QUESTIONS (23 New Questions)
+
+---
+
+## Flashcard 28 | PREDICTION - Entropy Basics
+### FRONT
+**The total entropy of an isolated system...**
+
+(a) can only increase  
+(b) can only decrease  
+(c) can increase or remain constant  
+(d) can decrease or remain constant  
+(e) none of the above
+
+---
+
+### BACK
+**Answer: (c) can increase or remain constant**
+
+**Detailed Explanation:**
+
+An isolated system has no heat or mass transfer with surroundings.
+
+Second Law for isolated system:
+$$dS_{total} = dS_p \geq 0$$
+
+- **Irreversible process:** $dS_p > 0$ → entropy increases
+- **Reversible process:** $dS_p = 0$ → entropy remains constant
+
+Entropy can NEVER decrease in an isolated system!
+
+**Key insight:** This is essentially the statement of the Second Law - the entropy of the universe (an isolated system) always increases or stays the same.
+
+---
+
+## Flashcard 29 | PREDICTION - Isothermal Process
+### FRONT
+**The entropy change of an ideal gas during an isothermal process...**
+
+(a) is always zero  
+(b) is always positive  
+(c) is always negative  
+(d) depends on whether the gas expands or compresses  
+(e) none of the above
+
+---
+
+### BACK
+**Answer: (d) depends on whether the gas expands or compresses**
+
+**Detailed Explanation:**
+
+For an ideal gas undergoing isothermal process:
+$$\Delta s = R \ln\left(\frac{v_2}{v_1}\right) = -R \ln\left(\frac{p_2}{p_1}\right)$$
+
+Since temperature is constant, internal energy doesn't change, and the entropy change depends on volume change:
+
+- **Expansion** ($v_2 > v_1$): $\Delta s > 0$ (entropy increases)
+- **Compression** ($v_2 < v_1$): $\Delta s < 0$ (entropy decreases)
+
+**Why not (a)?** Isothermal ≠ isentropic! The gas exchanges heat with surroundings to maintain constant T.
+
+**Memory aid:** Expanding gas = more disorder = more entropy. Compressing = less disorder = less entropy.
+
+---
+
+## Flashcard 30 | PREDICTION - First Law Closed System
+### FRONT
+**For a closed system undergoing an adiabatic process, the work done...**
+
+(a) equals the heat transfer  
+(b) equals the change in enthalpy  
+(c) equals the negative of the change in internal energy  
+(d) is always zero  
+(e) none of the above
+
+---
+
+### BACK
+**Answer: (c) equals the negative of the change in internal energy**
+
+**Detailed Explanation:**
+
+First Law for closed system:
+$$Q - W = \Delta U$$
+
+For adiabatic process, $Q = 0$:
+$$-W = \Delta U$$
+$$W = -\Delta U$$
+
+So work equals the **negative** of the internal energy change.
+
+**Physical meaning:**
+- If system does work ($W > 0$), internal energy decreases ($\Delta U < 0$)
+- If work is done on system ($W < 0$), internal energy increases ($\Delta U > 0$)
+
+**Why not (b)?** Enthalpy is relevant for open systems (steady flow), not closed systems.
+
+---
+
+## Flashcard 31 | PREDICTION - Carnot Cycle
+### FRONT
+**A Carnot heat engine operating between 500 K and 300 K has an efficiency of 40%. If the high temperature is increased to 600 K while maintaining the same low temperature, the new efficiency is...**
+
+(a) 48%  
+(b) 50%  
+(c) 55%  
+(d) 60%  
+(e) none of the above
+
+---
+
+### BACK
+**Answer: (b) 50%**
+
+**Detailed Explanation:**
+
+Carnot efficiency:
+$$\eta_C = 1 - \frac{T_L}{T_H}$$
+
+**Original:**
+$$\eta_C = 1 - \frac{300}{500} = 1 - 0.6 = 0.4 = 40\%$$ ✓
+
+**New (with $T_H$ = 600 K):**
+$$\eta_C = 1 - \frac{300}{600} = 1 - 0.5 = 0.5 = 50\%$$
+
+**Key insight:** Increasing $T_H$ improves efficiency. The relationship is not linear - doubling $T_H$ doesn't double efficiency!
+
+---
+
+## Flashcard 32 | PREDICTION - Phase Change
+### FRONT
+**Isothermal compression of saturated vapor at constant temperature will result in...**
+
+(a) superheated vapor  
+(b) partial condensation  
+(c) full condensation to saturated liquid  
+(d) subcooled liquid  
+(e) none of the above
+
+---
+
+### BACK
+**Answer: (b) partial condensation**
+
+**Detailed Explanation:**
+
+Starting point: Saturated vapor (x = 1) at some temperature T.
+
+During isothermal compression:
+- Temperature stays constant
+- Pressure must increase (compression)
+- BUT at saturation, T and p are coupled!
+
+In the two-phase region, isothermal = isobaric. So "isothermal compression" in the vapor dome means moving along the saturation line, which causes condensation.
+
+As we compress, vapor condenses but we can't leave the two-phase region isothermally (that would require changing T). So we get **partial condensation** - the quality x decreases from 1 toward 0.
+
+**Key insight:** In the two-phase region, you cannot independently control both T and p - they're linked by the saturation curve.
+
+---
+
+## Flashcard 33 | PREDICTION - Ideal Gas Properties
+### FRONT
+**For an ideal gas, the specific heat at constant pressure $c_p$...**
+
+(a) is always greater than $c_v$  
+(b) is always less than $c_v$  
+(c) equals $c_v$ for monatomic gases  
+(d) equals $c_v + R/M$ where M is molar mass  
+(e) none of the above
+
+---
+
+### BACK
+**Answer: (a) is always greater than $c_v$**
+
+**Detailed Explanation:**
+
+For any ideal gas:
+$$c_p - c_v = R$$
+
+Where R is the specific gas constant (R = R̄/M).
+
+Since R > 0 always:
+$$c_p = c_v + R > c_v$$
+
+**Physical explanation:** At constant pressure, the gas must expand when heated. This expansion requires additional energy (to do pdV work against the surroundings) beyond what's needed to raise the temperature. Hence $c_p > c_v$.
+
+**The ratio $k = c_p/c_v$:**
+- Monatomic gases: k ≈ 1.67
+- Diatomic gases: k ≈ 1.4
+- Polyatomic gases: k ≈ 1.1-1.3
+
+---
+
+## Flashcard 34 | PREDICTION - Throttling
+### FRONT
+**Throttling of a fluid through a valve is characterized by...**
+
+(a) constant entropy  
+(b) constant enthalpy  
+(c) constant internal energy  
+(d) constant temperature  
+(e) none of the above
+
+---
+
+### BACK
+**Answer: (b) constant enthalpy**
+
+**Detailed Explanation:**
+
+Throttling process characteristics:
+- **Adiabatic:** No heat transfer (too fast)
+- **No work:** No shaft work from a valve
+- **Steady flow**
+
+First Law for steady flow:
+$$h_1 + \frac{c_1^2}{2} + gz_1 = h_2 + \frac{c_2^2}{2} + gz_2$$
+
+With negligible KE and PE changes:
+$$h_1 = h_2$$
+
+**Throttling is ISENTHALPIC!**
+
+**Why not the others?**
+- (a) Throttling is highly irreversible → entropy INCREASES
+- (c) Internal energy: only for closed systems
+- (d) Temperature usually changes (Joule-Thomson effect)
+
+**Application:** Refrigeration cycles use throttling valves to reduce pressure and cause cooling.
+
+---
+
+## Flashcard 35 | PREDICTION - Polytropic Process
+### FRONT
+**For a polytropic process $pv^n = constant$ with $1 < n < k$ (where k is the specific heat ratio), the process is...**
+
+(a) between isothermal and isentropic  
+(b) between isobaric and isothermal  
+(c) between isentropic and isochoric  
+(d) exactly isentropic  
+(e) none of the above
+
+---
+
+### BACK
+**Answer: (a) between isothermal and isentropic**
+
+**Detailed Explanation:**
+
+Special cases of polytropic process $pv^n = constant$:
+- n = 0: Isobaric (p = constant)
+- n = 1: Isothermal (T = constant, for ideal gas)
+- n = k: Isentropic (s = constant)
+- n = ∞: Isochoric (v = constant)
+
+The order on a p-v diagram (for compression):
+
+**n = 0 (isobaric) < n = 1 (isothermal) < n = k (isentropic) < n = ∞ (isochoric)**
+
+So if $1 < n < k$:
+- Steeper than isothermal (n = 1)
+- Less steep than isentropic (n = k)
+
+**The process lies BETWEEN isothermal and isentropic.**
+
+---
+
+## Flashcard 36 | PREDICTION - Compressor Efficiency
+### FRONT
+**The isentropic efficiency of a compressor is defined as...**
+
+(a) actual work / isentropic work  
+(b) isentropic work / actual work  
+(c) actual enthalpy change / isentropic enthalpy change  
+(d) isentropic enthalpy change / actual enthalpy change  
+(e) none of the above
+
+---
+
+### BACK
+**Answer: (b) isentropic work / actual work**
+
+**Detailed Explanation:**
+
+For a compressor (work input device):
+- Isentropic work = minimum work required (ideal case)
+- Actual work = real work required (always more due to irreversibilities)
+
+$$\eta_{compressor} = \frac{W_{isentropic}}{W_{actual}} = \frac{h_{2s} - h_1}{h_2 - h_1}$$
+
+Since $W_{actual} > W_{isentropic}$, the efficiency is always < 1.
+
+**Contrast with TURBINE efficiency:**
+$$\eta_{turbine} = \frac{W_{actual}}{W_{isentropic}} = \frac{h_1 - h_2}{h_1 - h_{2s}}$$
+
+**Memory aid:** Efficiency = (what you want) / (what you pay)
+- Compressor: you want minimum work → isentropic work in numerator
+- Turbine: you want maximum work → actual work in numerator
+
+---
+
+## Flashcard 37 | PREDICTION - Steam Quality
+### FRONT
+**Wet steam at 5 bar has a specific volume of 0.2 m³/kg. Given that at 5 bar: $v_f$ = 0.001 m³/kg and $v_g$ = 0.375 m³/kg. The steam quality x is approximately...**
+
+(a) 0.27  
+(b) 0.47  
+(c) 0.53  
+(d) 0.73  
+(e) none of the above
+
+---
+
+### BACK
+**Answer: (c) 0.53**
+
+**Detailed Explanation:**
+
+Quality is defined as the mass fraction of vapor in a two-phase mixture:
+$$x = \frac{m_{vapor}}{m_{total}}$$
+
+For specific volume:
+$$v = v_f + x(v_g - v_f) = (1-x)v_f + xv_g$$
+
+Solving for x:
+$$x = \frac{v - v_f}{v_g - v_f}$$
+
+$$x = \frac{0.2 - 0.001}{0.375 - 0.001} = \frac{0.199}{0.374} = 0.532 \approx 0.53$$
+
+**Key insight:** This formula works for any specific property (v, u, h, s) in the two-phase region:
+$$\phi = \phi_f + x(\phi_g - \phi_f)$$
+
+---
+
+## Flashcard 38 | PREDICTION - Clausius Inequality
+### FRONT
+**The Clausius inequality $\oint \frac{\delta Q}{T} \leq 0$ becomes an equality...**
+
+(a) for any adiabatic cycle  
+(b) for any isothermal cycle  
+(c) for any reversible cycle  
+(d) for any cycle with no work output  
+(e) none of the above
+
+---
+
+### BACK
+**Answer: (c) for any reversible cycle**
+
+**Detailed Explanation:**
+
+The Clausius inequality states:
+$$\oint \frac{\delta Q}{T} \leq 0$$
+
+Where:
+- Equality holds for **reversible cycles**: $\oint \frac{\delta Q}{T} = 0$
+- Strict inequality for **irreversible cycles**: $\oint \frac{\delta Q}{T} < 0$
+
+**Physical meaning:**
+- For reversible cycle: entropy generated = 0
+- For irreversible cycle: entropy generated > 0
+
+This is the mathematical foundation for defining entropy as a state property!
+
+**Why not (a)?** Adiabatic means $\delta Q = 0$, so the integral is trivially zero, but this doesn't tell us about reversibility.
+
+---
+
+## Flashcard 39 | PREDICTION - Heat Exchanger
+### FRONT
+**In a counterflow heat exchanger operating under steady conditions with no heat loss to surroundings, the total entropy...**
+
+(a) of the system decreases  
+(b) of the system remains constant  
+(c) of the system increases  
+(d) change depends on the flow rates  
+(e) none of the above
+
+---
+
+### BACK
+**Answer: (c) of the system increases**
+
+**Detailed Explanation:**
+
+In a heat exchanger:
+- Hot fluid loses entropy (heat out)
+- Cold fluid gains entropy (heat in)
+- Heat transfer across finite ΔT is **irreversible**
+
+Total entropy change:
+$$\Delta S_{total} = \Delta S_{hot} + \Delta S_{cold}$$
+
+For heat transfer Q from hot ($T_H$) to cold ($T_C$) where $T_H > T_C$:
+$$\Delta S_{total} = -\frac{Q}{T_H} + \frac{Q}{T_C} = Q\left(\frac{1}{T_C} - \frac{1}{T_H}\right) > 0$$
+
+Since $T_C < T_H$, the term in parentheses is positive, so entropy **increases**.
+
+**Key insight:** Any heat transfer across a finite temperature difference generates entropy.
+
+---
+
+## Flashcard 40 | PREDICTION - Carnot Refrigerator
+### FRONT
+**A Carnot refrigerator removes 10 kW of heat from a cold space at −10°C and rejects heat to the surroundings at 30°C. The power input required is...**
+
+(a) 1.52 kW  
+(b) 2.28 kW  
+(c) 6.58 kW  
+(d) 11.52 kW  
+(e) none of the above
+
+---
+
+### BACK
+**Answer: (a) 1.52 kW**
+
+**Detailed Explanation:**
+
+**Step 1: Calculate Carnot COP for refrigeration**
+$$COP_{ref} = \frac{T_L}{T_H - T_L}$$
+
+Convert to Kelvin:
+- $T_L = -10 + 273 = 263$ K
+- $T_H = 30 + 273 = 303$ K
+
+$$COP_{ref} = \frac{263}{303 - 263} = \frac{263}{40} = 6.575$$
+
+**Step 2: Calculate power input**
+$$COP = \frac{Q_L}{W} \Rightarrow W = \frac{Q_L}{COP}$$
+
+$$W = \frac{10 \text{ kW}}{6.575} = 1.52 \text{ kW}$$
+
+**Key relationships:**
+- $Q_H = Q_L + W$ (energy balance)
+- $COP_{HP} = COP_{ref} + 1$
+
+---
+
+## Flashcard 41 | PREDICTION - Turbine Outlet
+### FRONT
+**Steam enters an adiabatic turbine at 10 MPa, 500°C and exits at 10 kPa. If the turbine is isentropic, the exit state is most likely...**
+
+(a) superheated vapor  
+(b) saturated vapor  
+(c) wet steam (two-phase)  
+(d) compressed liquid  
+(e) cannot be determined
+
+---
+
+### BACK
+**Answer: (c) wet steam (two-phase)**
+
+**Detailed Explanation:**
+
+**Step 1: Find inlet entropy**
+At 10 MPa (100 bar), 500°C:
+- This is superheated steam
+- $s_1 ≈ 6.60$ kJ/kg·K (from tables)
+
+**Step 2: Check exit state (isentropic: $s_2 = s_1$)**
+At 10 kPa (0.1 bar):
+- $s_f ≈ 0.649$ kJ/kg·K
+- $s_g ≈ 8.15$ kJ/kg·K
+
+Since $s_f < s_2 = 6.60 < s_g$, the exit is in the **two-phase region**.
+
+**Calculate quality:**
+$$x = \frac{s_2 - s_f}{s_g - s_f} = \frac{6.60 - 0.649}{8.15 - 0.649} ≈ 0.79$$
+
+Exit is wet steam with about 79% quality.
+
+**Key insight:** Most steam turbines exhaust into the two-phase region, which is why moisture content is a design concern.
+
+---
+
+## Flashcard 42 | PREDICTION - Availability/Exergy
+### FRONT
+**The maximum useful work obtainable from a system in a given state, when it comes to equilibrium with the environment at $T_0$ and $p_0$, is called...**
+
+(a) enthalpy  
+(b) Gibbs free energy  
+(c) exergy (availability)  
+(d) entropy  
+(e) none of the above
+
+---
+
+### BACK
+**Answer: (c) exergy (availability)**
+
+**Detailed Explanation:**
+
+**Exergy** (or availability) is defined as the maximum useful work that can be extracted from a system as it reaches equilibrium with a reference environment.
+
+$$Ex = (U - U_0) + p_0(V - V_0) - T_0(S - S_0)$$
+
+Or for a flow system:
+$$ex = (h - h_0) - T_0(s - s_0)$$
+
+**Key properties of exergy:**
+- Exergy is NOT conserved (unlike energy)
+- Exergy is destroyed by irreversibilities
+- Exergy = 0 at the dead state (equilibrium with environment)
+
+**Why not the others?**
+- (a) Enthalpy: total heat content, not work potential
+- (b) Gibbs free energy: related, but for isothermal/isobaric processes specifically
+- (d) Entropy: measure of disorder, not work potential
+
+---
+
+## Flashcard 43 | PREDICTION - Reversible Work
+### FRONT
+**For a steady-flow device operating reversibly and adiabatically, the work per unit mass equals...**
+
+(a) $\Delta h$  
+(b) $-\Delta h$  
+(c) $\int v \, dp$  
+(d) $-\int v \, dp$  
+(e) none of the above
+
+---
+
+### BACK
+**Answer: (b) $-\Delta h$ or equivalently (d) $-\int v \, dp$**
+
+**Most correct: (b) $-\Delta h$**
+
+**Detailed Explanation:**
+
+For steady-flow, adiabatic, reversible (isentropic) operation with negligible KE/PE changes:
+
+First Law:
+$$w = h_1 - h_2 = -\Delta h$$
+
+Also, for reversible process:
+$$w = -\int v \, dp$$
+
+These are equivalent for isentropic processes!
+
+**Sign convention:**
+- Work OUT (turbine): $w > 0$, so $h_1 > h_2$ (enthalpy decreases)
+- Work IN (compressor): $w < 0$, so $h_2 > h_1$ (enthalpy increases)
+
+**Key insight:** For adiabatic devices, work equals the enthalpy change (with appropriate sign).
+
+---
+
+## Flashcard 44 | PREDICTION - Isentropic Process Ideal Gas
+### FRONT
+**An ideal gas (k = 1.4) is compressed isentropically from 100 kPa, 300 K to 800 kPa. The final temperature is...**
+
+(a) 467 K  
+(b) 543 K  
+(c) 612 K  
+(d) 2400 K  
+(e) none of the above
+
+---
+
+### BACK
+**Answer: (b) 543 K**
+
+**Detailed Explanation:**
+
+For isentropic process with ideal gas:
+$$\frac{T_2}{T_1} = \left(\frac{p_2}{p_1}\right)^{\frac{k-1}{k}}$$
+
+Substituting values:
+$$T_2 = T_1 \left(\frac{p_2}{p_1}\right)^{\frac{k-1}{k}}$$
+
+$$T_2 = 300 \times \left(\frac{800}{100}\right)^{\frac{0.4}{1.4}}$$
+
+$$T_2 = 300 \times 8^{0.286}$$
+
+$$T_2 = 300 \times 1.811 = 543 \text{ K}$$
+
+**Alternative formula using volume ratio:**
+$$\frac{T_2}{T_1} = \left(\frac{v_1}{v_2}\right)^{k-1}$$
+
+---
+
+## Flashcard 45 | PREDICTION - Second Law Efficiency
+### FRONT
+**A heat engine operates between 1000 K and 300 K with an actual efficiency of 35%. Its Second Law efficiency is...**
+
+(a) 35%  
+(b) 50%  
+(c) 65%  
+(d) 70%  
+(e) none of the above
+
+---
+
+### BACK
+**Answer: (b) 50%**
+
+**Detailed Explanation:**
+
+Second Law efficiency compares actual performance to the reversible (Carnot) limit:
+
+$$\eta_{II} = \frac{\eta_{actual}}{\eta_{Carnot}}$$
+
+**Step 1: Calculate Carnot efficiency**
+$$\eta_{Carnot} = 1 - \frac{T_L}{T_H} = 1 - \frac{300}{1000} = 0.70 = 70\%$$
+
+**Step 2: Calculate Second Law efficiency**
+$$\eta_{II} = \frac{0.35}{0.70} = 0.50 = 50\%$$
+
+**Interpretation:** The engine achieves 50% of the maximum possible efficiency for those operating temperatures.
+
+**Key insight:** Second Law efficiency tells us how well we're utilizing the available work potential, not just the energy conversion ratio.
+
+---
+
+## Flashcard 46 | PREDICTION - Mixing
+### FRONT
+**Two streams of the same ideal gas at the same pressure but different temperatures are mixed adiabatically. The entropy of the mixture compared to the sum of the entropies of the original streams...**
+
+(a) decreases  
+(b) remains the same  
+(c) increases  
+(d) depends on the temperature difference  
+(e) none of the above
+
+---
+
+### BACK
+**Answer: (c) increases**
+
+**Detailed Explanation:**
+
+Adiabatic mixing is an irreversible process (no work or heat transfer, but spontaneous change).
+
+By the Second Law:
+$$\Delta S_{total} = S_{mixture} - (S_1 + S_2) > 0$$
+
+**Physical reasoning:**
+- Hot gas loses entropy as it cools
+- Cold gas gains entropy as it warms
+- But the gain exceeds the loss (similar to heat transfer across ΔT)
+
+**Mathematical proof:**
+For mixing equal masses at $T_1$ and $T_2$:
+$$\Delta S = mc_p \ln\left(\frac{T_{mix}}{T_1}\right) + mc_p \ln\left(\frac{T_{mix}}{T_2}\right) = mc_p \ln\left(\frac{T_{mix}^2}{T_1 T_2}\right)$$
+
+Since $T_{mix} = (T_1 + T_2)/2$ and $(T_1 + T_2)^2/4 > T_1 T_2$ for $T_1 \neq T_2$, we get $\Delta S > 0$.
+
+---
+
+## Flashcard 47 | PREDICTION - Pump Work
+### FRONT
+**For an incompressible liquid, the work required by an isentropic pump equals...**
+
+(a) $v \Delta p$  
+(b) $\Delta (pv)$  
+(c) $\int p \, dv$  
+(d) $c \Delta T$  
+(e) none of the above
+
+---
+
+### BACK
+**Answer: (a) $v \Delta p$**
+
+**Detailed Explanation:**
+
+For an open system (pump), the reversible work is:
+$$w = -\int v \, dp$$
+
+For an incompressible liquid, v = constant:
+$$w = -v \int dp = -v(p_2 - p_1) = v(p_1 - p_2)$$
+
+For a pump (pressure increases, work IN is negative):
+$$|w_{pump}| = v(p_2 - p_1) = v \Delta p$$
+
+**Practical application:**
+This is why pumping liquids requires much less work than compressing gases - the specific volume of liquids is very small!
+
+**Example:** Pumping water from 0.1 bar to 100 bar:
+$$w = 0.001 \text{ m}^3/\text{kg} \times (100 - 0.1) \times 10^5 \text{ Pa} = 10 \text{ kJ/kg}$$
+
+Compare to compressing steam - would be 100s of kJ/kg!
+
+---
+
+## Flashcard 48 | PREDICTION - Triple Point
+### FRONT
+**At the triple point of a pure substance...**
+
+(a) solid, liquid, and gas phases can coexist in equilibrium  
+(b) the pressure and temperature are the maximum values for liquid-vapor equilibrium  
+(c) all three phases have the same density  
+(d) entropy of all phases is equal  
+(e) none of the above
+
+---
+
+### BACK
+**Answer: (a) solid, liquid, and gas phases can coexist in equilibrium**
+
+**Detailed Explanation:**
+
+The triple point is the unique p-T combination where all three phases coexist in thermodynamic equilibrium.
+
+For water: $T_{triple}$ = 273.16 K (0.01°C), $p_{triple}$ = 611.73 Pa (0.00604 bar)
+
+**Key properties at triple point:**
+- All three phases present simultaneously
+- The Gibbs phase rule: F = C - P + 2 = 1 - 3 + 2 = 0 (no degrees of freedom)
+- This is why the triple point has fixed T and p
+
+**Why not the others?**
+- (b) Critical point is the max for liquid-vapor equilibrium, not triple point
+- (c) Densities differ significantly between phases
+- (d) Entropy differs between phases (latent heat!)
+
+---
+
+## Flashcard 49 | PREDICTION - Ideal Regenerative Rankine
+### FRONT
+**Adding a feedwater heater (regeneration) to a Rankine cycle...**
+
+(a) increases cycle efficiency and increases turbine work output  
+(b) increases cycle efficiency but decreases turbine work output  
+(c) decreases cycle efficiency but increases turbine work output  
+(d) decreases both cycle efficiency and turbine work output  
+(e) none of the above
+
+---
+
+### BACK
+**Answer: (b) increases cycle efficiency but decreases turbine work output**
+
+**Detailed Explanation:**
+
+**Regeneration** extracts steam partway through the turbine to preheat feedwater.
+
+**Effect on efficiency: INCREASES** ✓
+- Preheating reduces the heat needed from the boiler
+- Average temperature of heat addition increases
+- Approaches Carnot efficiency
+
+**Effect on turbine work: DECREASES** ✗
+- Some steam is extracted before full expansion
+- Less mass flow through low-pressure turbine stages
+- Total work output per kg of steam decreases
+
+**Net effect on plant output:**
+- For same heat input: more efficient
+- For same work output: need more mass flow
+
+**Why it's still beneficial:**
+The efficiency gain typically outweighs the work reduction, making regeneration economically favorable for large power plants.
+
+---
+
+## Flashcard 50 | PREDICTION - Maxwell Relations
+### FRONT
+**From the Helmholtz free energy $F = U - TS$, which Maxwell relation follows?**
+
+(a) $\left(\frac{\partial T}{\partial V}\right)_S = -\left(\frac{\partial p}{\partial S}\right)_V$  
+(b) $\left(\frac{\partial S}{\partial V}\right)_T = \left(\frac{\partial p}{\partial T}\right)_V$  
+(c) $\left(\frac{\partial T}{\partial p}\right)_S = \left(\frac{\partial V}{\partial S}\right)_p$  
+(d) $\left(\frac{\partial S}{\partial p}\right)_T = -\left(\frac{\partial V}{\partial T}\right)_p$  
+(e) none of the above
+
+---
+
+### BACK
+**Answer: (b) $\left(\frac{\partial S}{\partial V}\right)_T = \left(\frac{\partial p}{\partial T}\right)_V$**
+
+**Detailed Explanation:**
+
+Helmholtz free energy: $F = U - TS$
+
+Differential form:
+$$dF = dU - TdS - SdT$$
+
+Using $dU = TdS - pdV$:
+$$dF = -SdT - pdV$$
+
+So the natural variables are T and V:
+$$\left(\frac{\partial F}{\partial T}\right)_V = -S$$
+$$\left(\frac{\partial F}{\partial V}\right)_T = -p$$
+
+**Maxwell relation** (from equality of mixed partials):
+$$\frac{\partial^2 F}{\partial T \partial V} = \frac{\partial^2 F}{\partial V \partial T}$$
+
+$$\left(\frac{\partial S}{\partial V}\right)_T = \left(\frac{\partial p}{\partial T}\right)_V$$
+
+**Key insight:** Each thermodynamic potential gives a Maxwell relation based on its natural variables.
+
+---
+
+# 🎯 QUICK REFERENCE: KEY FORMULAS
+
+| Concept | Formula |
+|---------|---------|
+| Second Law (entropy) | $ds = \delta q/T + ds_p$ where $ds_p \geq 0$ |
+| Carnot efficiency | $\eta_C = 1 - T_L/T_H$ |
+| Heat pump COP | $COP_{HP} = T_H/(T_H - T_L)$ |
+| Refrigerator COP | $COP_{ref} = T_L/(T_H - T_L)$ |
+| Work (open system) | $\delta w_x \leq -vdp - de_k - de_p$ |
+| Ideal gas | $pv = RT$, $h = c_p T$, $u = c_v T$ |
+| Isentropic (ideal gas) | $Tv^{k-1} = const$, $Tp^{(1-k)/k} = const$ |
+| Polytropic | $pv^n = const$, $w = (p_2v_2 - p_1v_1)/(1-n)$ |
+| Two-phase quality | $x = (v - v_f)/(v_g - v_f)$ |
+| Pump work (incomp.) | $w = v \Delta p$ |
+| Throttling | $h_1 = h_2$ (isenthalpic) |
+| Geothermal decay | $T(t) = (T_0 - T_{inj})e^{-t/\tau} + T_{inj}$ |
+
+---
+

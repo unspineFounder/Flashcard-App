@@ -1,0 +1,368 @@
+import React, { useState, useEffect } from 'react';
+
+// Simple math renderer using regex patterns
+const renderMath = (text) => {
+  if (!text) return text;
+  
+  // Replace display math $$...$$ with styled div
+  let result = text.replace(/\$\$([^$]+)\$\$/g, (match, math) => {
+    return `<div class="math-display">${math.trim()}</div>`;
+  });
+  
+  // Replace inline math $...$ with styled span
+  result = result.replace(/\$([^$\n]+)\$/g, (match, math) => {
+    return `<span class="math-inline">${math.trim()}</span>`;
+  });
+  
+  return result;
+};
+
+// Convert markdown to HTML
+const mdToHtml = (md) => {
+  if (!md) return '';
+  
+  let html = md
+    // Escape HTML first
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    // Bold
+    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+    // Italic  
+    .replace(/\*([^*]+)\*/g, '<em>$1</em>')
+    // Inline code
+    .replace(/`([^`]+)`/g, '<code>$1</code>')
+    // Handle answer options (a) (b) etc on new lines
+    .replace(/\n\(([a-h])\)/g, '<br/><span class="option">($1)</span>')
+    // Line breaks
+    .replace(/\n\n/g, '</p><p>')
+    .replace(/\n/g, '<br/>');
+  
+  // Render math
+  html = renderMath(html);
+  
+  return `<p>${html}</p>`;
+};
+
+// Parse markdown into flashcards
+const parseMarkdown = (md) => {
+  const cards = [];
+  
+  // Split by "## Flashcard" headers
+  const sections = md.split(/(?=##\s*Flashcard\s*\d+)/i);
+  
+  sections.forEach((section) => {
+    if (!section.trim() || !section.toLowerCase().includes('flashcard')) return;
+    
+    // Get title from the header line
+    const titleMatch = section.match(/##\s*Flashcard\s*\d+\s*\|?\s*([^\n]*)/i);
+    const title = titleMatch ? titleMatch[1].trim() : 'Untitled';
+    
+    // Extract FRONT content
+    const frontMatch = section.match(/###\s*FRONT\s*\n([\s\S]*?)(?=---\s*\n|\n###\s*BACK)/i);
+    const front = frontMatch ? frontMatch[1].trim() : '';
+    
+    // Extract BACK content  
+    const backMatch = section.match(/###\s*BACK\s*\n([\s\S]*?)(?=---\s*\n|\n##\s*Flashcard|\n#\s|$)/i);
+    const back = backMatch ? backMatch[1].trim() : '';
+    
+    if (front || back) {
+      cards.push({ title, front, back });
+    }
+  });
+  
+  return cards;
+};
+
+export default function FlashcardApp() {
+  const [markdown, setMarkdown] = useState('');
+  const [cards, setCards] = useState([]);
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [isFlipped, setIsFlipped] = useState(false);
+  const [view, setView] = useState('import');
+  const [progress, setProgress] = useState({ known: [], learning: [] });
+
+  const handleImport = () => {
+    const parsed = parseMarkdown(markdown);
+    if (parsed.length > 0) {
+      setCards(parsed);
+      setCurrentIndex(0);
+      setIsFlipped(false);
+      setProgress({ known: [], learning: [] });
+      setView('study');
+    }
+  };
+
+  const shuffle = () => {
+    setCards(prev => [...prev].sort(() => Math.random() - 0.5));
+    setCurrentIndex(0);
+    setIsFlipped(false);
+  };
+
+  const next = () => {
+    if (currentIndex < cards.length - 1) {
+      setCurrentIndex(prev => prev + 1);
+      setIsFlipped(false);
+    }
+  };
+
+  const prev = () => {
+    if (currentIndex > 0) {
+      setCurrentIndex(prev => prev - 1);
+      setIsFlipped(false);
+    }
+  };
+
+  const markKnown = () => {
+    setProgress(prev => ({
+      known: prev.known.includes(currentIndex) ? prev.known : [...prev.known, currentIndex],
+      learning: prev.learning.filter(i => i !== currentIndex)
+    }));
+    next();
+  };
+
+  const markLearning = () => {
+    setProgress(prev => ({
+      learning: prev.learning.includes(currentIndex) ? prev.learning : [...prev.learning, currentIndex],
+      known: prev.known.filter(i => i !== currentIndex)
+    }));
+    next();
+  };
+
+  // Keyboard shortcuts
+  useEffect(() => {
+    const handleKey = (e) => {
+      if (view !== 'study') return;
+      if (e.code === 'Space') { e.preventDefault(); setIsFlipped(f => !f); }
+      if (e.code === 'ArrowRight' || e.code === 'KeyD') next();
+      if (e.code === 'ArrowLeft' || e.code === 'KeyA') prev();
+      if (e.code === 'KeyK') markKnown();
+      if (e.code === 'KeyL') markLearning();
+    };
+    window.addEventListener('keydown', handleKey);
+    return () => window.removeEventListener('keydown', handleKey);
+  }, [view, currentIndex, cards.length]);
+
+  const currentCard = cards[currentIndex];
+  const progressPercent = cards.length > 0 ? Math.round((progress.known.length / cards.length) * 100) : 0;
+
+  const styles = `
+    .math-display {
+      font-family: 'Times New Roman', serif;
+      font-size: 1.2em;
+      padding: 12px;
+      margin: 12px 0;
+      background: rgba(139, 92, 246, 0.15);
+      border-radius: 8px;
+      text-align: center;
+      font-style: italic;
+      overflow-x: auto;
+    }
+    .math-inline {
+      font-family: 'Times New Roman', serif;
+      font-style: italic;
+      background: rgba(139, 92, 246, 0.2);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 1.05em;
+    }
+    .card-content strong { color: #fbbf24; }
+    .card-content code { 
+      background: rgba(139,92,246,0.3); 
+      padding: 2px 6px; 
+      border-radius: 4px; 
+      font-size: 0.9em;
+      font-family: monospace;
+    }
+    .card-content .option {
+      font-weight: 600;
+      color: #a5b4fc;
+    }
+    .flip-card { perspective: 1000px; }
+    .flip-card-inner { 
+      transition: transform 0.6s; 
+      transform-style: preserve-3d; 
+    }
+    .flip-card-inner.flipped { transform: rotateY(180deg); }
+    .flip-card-front, .flip-card-back { 
+      backface-visibility: hidden; 
+      -webkit-backface-visibility: hidden; 
+    }
+    .flip-card-back { transform: rotateY(180deg); }
+  `;
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-purple-950 to-slate-900 p-4 text-white">
+      <style>{styles}</style>
+
+      {view === 'import' ? (
+        <div className="max-w-4xl mx-auto">
+          <div className="text-center mb-6">
+            <h1 className="text-3xl font-bold bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent mb-2">
+              ⚡ Thermo Flashcards
+            </h1>
+            <p className="text-slate-400 text-sm">Paste your markdown flashcards below</p>
+          </div>
+          
+          <textarea
+            value={markdown}
+            onChange={(e) => setMarkdown(e.target.value)}
+            placeholder={`Paste your markdown here...
+
+Format expected:
+## Flashcard 1 | Topic Name
+### FRONT
+Question with $math$ here
+
+---
+
+### BACK
+**Answer:** explanation
+
+---
+
+## Flashcard 2 | ...`}
+            className="w-full h-80 p-4 bg-slate-800/60 border border-purple-500/30 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:border-purple-400 font-mono text-sm resize-none"
+          />
+          
+          <button
+            onClick={handleImport}
+            disabled={!markdown.trim()}
+            className="w-full mt-4 py-4 bg-gradient-to-r from-purple-600 to-pink-600 rounded-xl font-bold text-lg hover:opacity-90 disabled:opacity-40 transition-all"
+          >
+            🚀 Load {parseMarkdown(markdown).length || 0} Cards
+          </button>
+          
+          <p className="mt-4 text-center text-slate-500 text-xs">
+            Supports $math$, **bold**, *italic*, `code`
+          </p>
+        </div>
+      ) : (
+        <div className="max-w-2xl mx-auto">
+          {/* Header */}
+          <div className="flex items-center justify-between mb-3">
+            <button
+              onClick={() => setView('import')}
+              className="px-3 py-1.5 text-sm bg-slate-800 rounded-lg hover:bg-slate-700"
+            >
+              ← Back
+            </button>
+            
+            <span className="text-slate-400 font-medium">
+              {currentIndex + 1} / {cards.length}
+            </span>
+            
+            <button
+              onClick={shuffle}
+              className="px-3 py-1.5 text-sm bg-slate-800 rounded-lg hover:bg-slate-700"
+            >
+              🔀 Shuffle
+            </button>
+          </div>
+
+          {/* Progress bar */}
+          <div className="mb-3">
+            <div className="h-2 bg-slate-800 rounded-full overflow-hidden">
+              <div 
+                className="h-full bg-gradient-to-r from-green-500 to-emerald-400 transition-all duration-300"
+                style={{ width: `${progressPercent}%` }}
+              />
+            </div>
+            <p className="text-xs text-slate-500 mt-1 text-right">{progressPercent}% mastered</p>
+          </div>
+
+          {/* Card title */}
+          <p className="text-center text-purple-400 text-sm font-medium mb-2 truncate">
+            {currentCard?.title}
+          </p>
+
+          {/* Flashcard */}
+          <div 
+            className="flip-card cursor-pointer"
+            style={{ height: '400px' }}
+            onClick={() => setIsFlipped(f => !f)}
+          >
+            <div className={`flip-card-inner w-full h-full relative ${isFlipped ? 'flipped' : ''}`}>
+              {/* Front */}
+              <div className="flip-card-front absolute inset-0 bg-gradient-to-br from-slate-800 to-slate-900 rounded-2xl border border-purple-500/30 p-5 overflow-y-auto">
+                <span className="absolute top-2 right-2 text-xs text-purple-400 bg-purple-500/20 px-2 py-0.5 rounded">
+                  Q
+                </span>
+                <div 
+                  className="card-content mt-4 leading-relaxed"
+                  dangerouslySetInnerHTML={{ __html: mdToHtml(currentCard?.front) }}
+                />
+                <p className="absolute bottom-3 left-0 right-0 text-center text-slate-600 text-xs">
+                  tap to flip
+                </p>
+              </div>
+              
+              {/* Back */}
+              <div className="flip-card-back absolute inset-0 bg-gradient-to-br from-slate-800 to-slate-900 rounded-2xl border border-emerald-500/30 p-5 overflow-y-auto">
+                <span className="absolute top-2 right-2 text-xs text-emerald-400 bg-emerald-500/20 px-2 py-0.5 rounded">
+                  A
+                </span>
+                <div 
+                  className="card-content mt-4 leading-relaxed text-sm"
+                  dangerouslySetInnerHTML={{ __html: mdToHtml(currentCard?.back) }}
+                />
+              </div>
+            </div>
+          </div>
+
+          {/* Controls */}
+          <div className="flex gap-2 mt-4">
+            <button
+              onClick={prev}
+              disabled={currentIndex === 0}
+              className="flex-1 py-2.5 bg-slate-800 rounded-xl hover:bg-slate-700 disabled:opacity-30 text-sm"
+            >
+              ← Prev
+            </button>
+            <button
+              onClick={markLearning}
+              className="flex-1 py-2.5 bg-orange-500/20 border border-orange-500/40 text-orange-400 rounded-xl hover:bg-orange-500/30 text-sm"
+            >
+              📚 Learning
+            </button>
+            <button
+              onClick={markKnown}
+              className="flex-1 py-2.5 bg-green-500/20 border border-green-500/40 text-green-400 rounded-xl hover:bg-green-500/30 text-sm"
+            >
+              ✓ Got It
+            </button>
+            <button
+              onClick={next}
+              disabled={currentIndex === cards.length - 1}
+              className="flex-1 py-2.5 bg-slate-800 rounded-xl hover:bg-slate-700 disabled:opacity-30 text-sm"
+            >
+              Next →
+            </button>
+          </div>
+
+          {/* Card dots */}
+          <div className="flex justify-center gap-1 mt-4 flex-wrap">
+            {cards.map((_, i) => (
+              <button
+                key={i}
+                onClick={() => { setCurrentIndex(i); setIsFlipped(false); }}
+                className={`w-2 h-2 rounded-full transition-all ${
+                  i === currentIndex 
+                    ? 'bg-purple-400 w-4' 
+                    : progress.known.includes(i)
+                      ? 'bg-green-500'
+                      : progress.learning.includes(i)
+                        ? 'bg-orange-500'
+                        : 'bg-slate-700'
+                }`}
+              />
+            ))}
+          </div>
+
+          <p className="text-center text-slate-600 text-xs mt-3">
+            Space: flip • ←/→: navigate • K: know • L: learning
+          </p>
+        </div>
+      )}
+    </div>
+  );
+}
